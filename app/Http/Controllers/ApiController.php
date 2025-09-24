@@ -20,7 +20,7 @@ class ApiController extends Controller
 
     public function clients()
     {
-        $clients = Client::all();
+        $clients = Client::paginate(10);
         return response()->json(
             [
                 'status' => 'ok',
@@ -29,5 +29,7 @@ class ApiController extends Controller
             ],
             200
         );
+
+        // com paginação: http://laravel_simple_api.test/api/clients?page=3
     }
 }
