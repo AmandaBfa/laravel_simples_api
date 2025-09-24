@@ -32,4 +32,41 @@ class ApiController extends Controller
 
         // com paginação: http://laravel_simple_api.test/api/clients?page=3
     }
+
+    public function clientById($id)
+    {
+        $client = Client::find($id);
+        return response()->json(
+            [
+                'status' => 'ok',
+                'message' => 'success',
+                'data' => $client
+            ],
+            200
+        );
+    }
+
+    public function client(Request $request)
+    {
+        // check if id is provided 
+        if (!$request->id) {
+            return response()->json(
+                [
+                    'status' => 'error',
+                    'message' => 'Client ID is required'
+                ],
+                400
+            );
+        }
+
+        $client = Client::find($request->id);
+        return response()->json(
+            [
+                'status' => 'ok',
+                'message' => 'success',
+                'data' => $client
+            ],
+            200
+        );
+    }
 }
